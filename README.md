@@ -6,9 +6,9 @@ En este ejercicio desarrollarás una aplicación simple y divertida de Tic Tac T
   La aplicación mostrará un tablero de 3x3 en el que dos jugadores podrán turnarse para colocar sus marcas (❌ y ⭕).
 
 - **Lógica de juego incorporada**  
-  Se alternarán los turnos entre los jugadores automáticamente.  
-  Se detectará si hay un ganador o si el juego termina en empate.  
-  Al finalizar el juego, se mostrará un mensaje indicando el resultado.
+  - Se alternarán los turnos entre los jugadores automáticamente.  
+  - Se detectará si hay un ganador o si el juego termina en empate.  
+  - Al finalizar el juego, se mostrará un mensaje indicando el resultado.
 
 - **Reiniciar el juego**  
   Luego de finalizar una partida, se podrá reiniciar el tablero con un solo botón para jugar otra vez.
@@ -24,6 +24,6 @@ En este ejercicio desarrollarás una aplicación simple y divertida de Tic Tac T
 - Desarrollar lógica condicional simple y visualización dinámica en función del estado.  
 - Construir una aplicación funcional sin necesidad de backend o persistencia de datos.
 
-## Versiones
+## 🔀 Versiones
 - main: versión sin utilizar hook "useTicTacToe"
 - optimizada: versión optimizada utilizando hook "useTicTacToe"
