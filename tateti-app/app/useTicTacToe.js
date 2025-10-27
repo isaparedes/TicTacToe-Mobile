@@ -26,7 +26,7 @@ export function useTicTacToe(initialBoard = undefined) {
   const victoryX = wins('X', board);
   const victoryO = wins('O', board);
   const isFinished = victoryX || victoryO || emptySquaresIndices.length < 1;
-  const activePlayer = finished ? null : emptySquaresIndices.length % 2 === 1 ? 'X' : 'O';
+  const activePlayer = isFinished ? null : emptySquaresIndices.length % 2 === 1 ? 'X' : 'O';
   const result = !isFinished ? null : {
     X: victoryX - victoryO,
     O: victoryO - victoryX,
