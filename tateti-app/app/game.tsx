@@ -4,24 +4,32 @@ import { useTicTacToe } from "./useTicTacToe";
 export default function Game() {
   const { board, activePlayer, isFinished, move, restart, winner } = useTicTacToe();
 
-  const handlePress = (index: number) => {
-    if (!isFinished && board[index] === "_") {
-      move(activePlayer, index);
+  const handlePress = (i: number) => {
+    if (!isFinished && activePlayer) {
+      move(activePlayer, i);
     }
   };
 
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>Tic Tac Toe Mobile</Text>
+      <Text style={[styles.text, styles.title]}>Tic Tac Toe Mobile</Text>
 
       <View style={styles.board}>
         {board.split("").map((value, i) => (
           <TouchableOpacity
             key={i}
-            style={styles.cell}
             onPress={() => handlePress(i)}
+            style={styles.square}
           >
-            <Text style={styles.cellText}>{value !== "_" ? value : ""}</Text>
+            <Text
+              style={[
+                styles.squareText,
+                value === "X" && styles.cross,
+                value === "O" && styles.circle,
+              ]}
+            >
+              {value === "_" ? "" : value}
+            </Text>
           </TouchableOpacity>
         ))}
       </View>
@@ -31,12 +39,12 @@ export default function Game() {
         {isFinished && (
           <>
             {winner ? (
-              <Text style={styles.text}>Ganó {winner}</Text>
+              <Text style={styles.text}>Ganó el jugador "{winner}"</Text>
             ) : (
               <Text style={styles.text}>Empate</Text>
             )}
             <TouchableOpacity style={styles.button} onPress={() => restart()}>
-              <Text style={styles.buttonText}>Reiniciar</Text>
+              <Text style={[styles.text, styles.buttonText]}>Reiniciar</Text>
             </TouchableOpacity>
           </>
         )}
@@ -44,76 +52,70 @@ export default function Game() {
     </View>
   );
 }
-
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#ffffffff',
-    alignItems: 'center',
-    justifyContent: 'center',
+    backgroundColor: "#fefefe",
+    alignItems: "center",
+    justifyContent: "center",
     padding: 20,
   },
-
   title: {
     fontSize: 36,
-    fontWeight: 'bold',
+    fontWeight: "bold",
     marginBottom: 40,
-    color: '#000000ff',
+    color: "#000000ff",
   },
-
   text: {
     fontSize: 22,
-    textAlign: 'center',
-    color: '#000000ff',
+    textAlign: "center",
+    color: "#000000ff",
   },
-
   board: {
     width: 300,
     height: 300,
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    justifyContent: 'center',
-    alignContent: 'center',
-    backgroundColor: '#000000ff',  
-    borderRadius: 8,
-    overflow: 'hidden',
+    flexDirection: "row",
+    flexWrap: "wrap",
+    justifyContent: "center",
+    alignContent: "center",
+    backgroundColor: "#000000ff"
   },
-
-  cell: {
+  square: {
     width: 100,
     height: 100,
-    borderWidth: 4,           
-    borderColor: '#ffffffff',
-    backgroundColor: '#fff',
-    justifyContent: 'center',
-    alignItems: 'center',
+    borderWidth: 3,           
+    borderColor: "#000000ff",
+    backgroundColor: "#ffffffff",
+    justifyContent: "center",
+    alignItems: "center",
   },
-
-  cellText: {
+  cross: {
+    color: "#ff0000ff"
+  },
+  circle: {
+    color: "#0037dcff"
+  },
+  squareText: {
     fontSize: 48,
-    fontWeight: 'bold',
-    color: '#000',
+    fontWeight: "bold",
+    color: "#000000ff",
   },
-
   info: {
     marginTop: 40,
     height: 120,
-    alignItems: 'center',
-    justifyContent: 'space-between',
+    alignItems: "center",
+    justifyContent: "space-between",
   },
-
   button: {
     marginTop: 10,
-    backgroundColor: '#000',
+    backgroundColor: "#000000ff",
     paddingVertical: 10,
     paddingHorizontal: 30,
     borderRadius: 8,
   },
-
   buttonText: {
-    color: '#fff',
+    color: "#ffffffff",
     fontSize: 18,
-    fontWeight: 'bold',
-    textAlign: 'center',
-  },
+    fontWeight: "bold",
+  }
 });
